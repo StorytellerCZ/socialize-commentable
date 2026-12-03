@@ -32,7 +32,7 @@ publishComposite('socialize.commentsFor', async function publishCommentsFor(link
                 children: [
                     {
                         find(comment) {
-                            return Meteor.users.find({ _id: comment.userId });
+                            return Meteor.users.find({ _id: comment.userId }, { projection: User.fieldsToPublish });
                         },
                     },
                     {
