@@ -19,20 +19,11 @@ export default ({ Meteor, Mongo, LinkableModel, LinkParent, LikeableModel, Serve
         * @param {String} body The body text of the comment
         */
         addComment(body) {
-            if (Meteor.isServer) {
-                this.addCommentAsync(body);
-            }
-            const comment = this.getLinkObject();
-            comment.body = body;
-
-            new Comment(comment).save();
+            return this.addCommentAsync(body);
         }
 
-        addCommentAsync(body) {
-            const comment = this.getLinkObject();
-            comment.body = body;
-
-            new Comment(comment).saveAsync();
+        async addCommentAsync(body) {
+            await new Comment({ ...this.getLinkObject(), body }).save();
         }
 
         /**
